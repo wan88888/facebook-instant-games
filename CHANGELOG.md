@@ -1,5 +1,15 @@
 # 更新日志
 
+## 0.3.0
+
+### OhMyGame v3 迁移与新能力
+
+- 迁移至 OhMyGame v3 插件格式：根目录采用 `omg-plugin.json`，内联 `en` 与 `zh-CN` 多语言文案，移除旧版 v2 `.ohmygame-plugin/`、`locales/`、`package.json` 以及重复的 Python 打包脚本 `skills/facebook-instant-games/scripts/package.py`。
+- 新增纯 Node 原生命令（单一规范实现，无需 Python 依赖）：
+  - `omg facebook-instant-games check <folder>`：只读校验准备好的导出目录（核验根级 `index.html`、`fbapp-config.json`、`instant_games.navigation_menu_version`，拒绝符号链接、隐藏文件、`node_modules`、私密/开发文件与根级 `.zip`）。
+  - `omg facebook-instant-games pack <folder> [--output <zip>]`：执行相同严格校验后生成带 CRC32 的确定性 DEFLATE ZIP，默认输出至 `.ohmygame/build/facebook-instant-game.zip`。
+- 更新 `SKILL.md`、`references/package.md` 和 `README.md` 以对接 v3 命令和安装方式。
+
 ## 0.2.0
 
 ### 功能

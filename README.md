@@ -1,8 +1,8 @@
 # Facebook Instant Games for OhMyGame
 
-**0.2.0** · [更新日志](CHANGELOG.md) · [MIT](LICENSE) · [wan88888](https://github.com/wan88888)
+**0.3.0** · [更新日志](CHANGELOG.md) · [MIT](LICENSE) · [wan88888](https://github.com/wan88888)
 
-在 OhMyGame 里说出需求，Agent 会接入 FBInstant、适配玩法，再用项目原有的引擎构建游戏，生成可上传到 Facebook 开发者后台测试的 ZIP。
+在 OhMyGame 里说出需求，Agent 会接入 FBInstant、适配玩法，再用项目原有的引擎构建游戏，并通过内置的 `check` / `pack` 命令生成可上传到 Facebook 开发者后台测试的 ZIP。
 
 > 给当前游戏接入 Facebook Instant Games SDK，保留普通网页版。适配暂停和音频恢复，构建 ZIP，告诉我在后台怎么验证。
 
@@ -10,21 +10,40 @@
 
 ## 安装和启用
 
-使用支持 OhMyGame 插件 API `^2.39.0` 的版本。打开侧边栏 **插件**，任选一种安装方式。
+适用于 OhMyGame v3（清单为根目录 `omg-plugin.json`）。可通过命令行或界面的 **插件（Plugins）** 页面安装：
 
 | 来源 | 操作 |
 | --- | --- |
-| GitHub | 仓库公开后，选择 **添加 → 从 GitHub 或本机添加**，填入 `https://github.com/wan88888/facebook-instant-games`。指定 0.2.0 时可使用带 `/tree/v0.2.0` 的地址。 |
-| 本机 | 在同一入口选择插件的 `.tgz` 文件，或选择解压后直接包含 `.ohmygame-plugin/plugin.json` 的文件夹。 |
-| 插件市场 | 市场收录后，在 **发现** 搜索 **Facebook Instant Games**，核对发布者 `wan88888`，点击 **获取**。 |
+| 命令行 / GitHub | 运行 `omg plugin add wan88888/facebook-instant-games`（指定版本可使用 `omg plugin add wan88888/facebook-instant-games@v0.3.0`）。 |
+| 插件市场 | 市场收录后，在 **Plugins › Discover** 搜索 **Facebook Instant Games**，核对发布者 `wan88888`，点击安装。 |
+| 本机目录 | 运行 `omg plugin add ./facebook-instant-games`（开发调试可用 `omg plugin dev ./facebook-instant-games`），目录根部包含 `omg-plugin.json`。 |
 
-打开游戏项目，在 **项目菜单 → 插件与技能 → 插件** 中确认已开启。插件无需配置，向 Agent 发送上面的示例即可。安装细节见 [OhMyGame 插件指南](https://www.ohmygame.ai/zh/docs/plugins/)。
+在游戏项目中星标（启用）本插件以激活随附的 Skill：
 
-插件安装包与游戏 ZIP 用途不同。上传到 Facebook 的是 Agent 为你的游戏生成的 ZIP。
+```sh
+omg plugin star facebook-instant-games
+```
+
+插件无需配置密钥或外部程序。安装与开发细节见 [OhMyGame 插件文档](https://www.ohmygame.ai/zh/docs/plugins/)。
+
+插件安装包与游戏 ZIP 用途不同。上传到 Facebook 的是插件为你游戏导出的 ZIP。
+
+## 内置命令
+
+本插件在 OhMyGame v3 中提供两个纯 Node 实现的内置命令（无需安装 Python）：
+
+```sh
+# 校验已准备好的导出目录（检查 index.html、fbapp-config.json、排除私密/开发文件与符号链接）
+omg facebook-instant-games check build/facebook-web
+
+# 校验并打包确定性 ZIP（默认输出 .ohmygame/build/facebook-instant-game.zip）
+omg facebook-instant-games pack build/facebook-web
+omg facebook-instant-games pack build/facebook-web --output facebook-instant/builds/v1/facebook.zip
+```
 
 ## 引擎和构建环境
 
-适用于 OhMyGame 通用项目、网页游戏和 Godot 游戏。需要从源码导出时，请使用与工程匹配的编辑器及导出工具。已有网页产物时可以直接指定目录。
+适用于 OhMyGame 通用项目、网页游戏和 Godot、Unity、Cocos Creator 等工程。需要从源码导出时，请使用与工程匹配的编辑器及导出工具；已有网页产物时可以直接指定目录。
 
 | 游戏或引擎 | 接入与导出方式 |
 | --- | --- |
@@ -34,7 +53,7 @@
 | Godot | 使用 Web 导出，保留加载器和数据文件。 |
 | Phaser、LayaAir、Three.js 及其他网页游戏 | 使用已编译的网页目录或 OhMyGame 网页导出，保持资源相对路径。 |
 
-优先复用项目的打包命令。随附的[打包脚本](skills/facebook-instant-games/scripts/package.py)需要 Python 3.9 或更高版本，仅使用标准库。没有 Python 时也可以使用现有 ZIP 工具。打包后请在目标应用中验证实际运行效果。
+优先复用项目的打包命令或本插件内置的 `omg facebook-instant-games check` / `omg facebook-instant-games pack` 命令（纯 Node 实现，无需 Python）。打包后请在目标应用中验证实际运行效果。
 
 ## 对话示例
 
@@ -60,11 +79,27 @@
 
 ## English quick start
 
-This community plugin guides the OhMyGame agent through FBInstant integration, gameplay adaptation and ZIP packaging. Open **Plugins → Add** and choose the public GitHub repository, an unpacked plugin folder or a local `.tgz`. Once listed, the plugin is also available in **Discover** under `wan88888`. Enable the plugin in your game project and try this prompt.
+This community plugin for OhMyGame v3 guides the agent through FBInstant integration, gameplay adaptation, export validation, and deterministic ZIP packaging.
+
+Install via CLI or **Plugins › Discover** (`wan88888`):
+
+```sh
+omg plugin add wan88888/facebook-instant-games
+omg plugin star facebook-instant-games
+```
+
+Built-in commands (pure Node, no Python required):
+
+```sh
+omg facebook-instant-games check build/facebook-web
+omg facebook-instant-games pack build/facebook-web --output facebook-instant/builds/v1/facebook.zip
+```
+
+Or ask the agent directly in your project:
 
 > Integrate Facebook Instant Games into this game, preserve the regular web build, and give me a ZIP and a short dashboard test plan.
 
-Use your engine’s Facebook Instant Games target or a compiled web export. Load FBInstant once and connect it to the game’s actual startup and lifecycle events. Verify gameplay in **Instant Games → Web Hosting**. The plugin does not automatically upload, submit or release a build.
+Use your engine’s Facebook Instant Games target or a compiled web export. Load FBInstant once and connect it to the game’s actual startup and lifecycle events. Verify gameplay in **Instant Games → Web Hosting**. The plugin does not automatically upload, submit, or release a build.
 
 ## 许可
 

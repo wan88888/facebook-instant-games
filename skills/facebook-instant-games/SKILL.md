@@ -19,7 +19,7 @@ description: 接入 Facebook Instant Games（Facebook 即时游戏、FBInstant�
 
 使用项目已有的正式构建任务。Creator 优先使用匹配版本的 Facebook Instant Games 目标，Unity 用 WebGL，Godot 用 Web，LayaAir、Phaser、Three.js 与其他 HTML5 游戏使用已编译的网页目录。OhMyGame 网页项目可用宿主网页导出。排除开发服务器入口，静态项目只收集运行文件。
 
-按[打包说明](references/package.md)生成新的 ZIP，确认根目录入口、配置、关键资源及压缩完整性。可直接复用本次构建已满足要求的引擎 ZIP。失败就定位首个实际阻碍并修正，不能交付旧包冒充新包。给出 ZIP 路径、大小、接入的功能和这次需验证的操作。
+按[打包说明](references/package.md)校验并生成新的 ZIP：使用插件内置命令 `omg facebook-instant-games check <export>` 做只读检查，或运行 `omg facebook-instant-games pack <export> [--output <zip>]` 校验并输出确定性 ZIP（纯 Node 实现，无需 Python）；也可直接复用本次构建已满足要求的引擎 ZIP。失败就定位首个实际阻碍并修正，不能交付旧包冒充新包。给出 ZIP 路径、大小、接入的功能和这次需验证的操作。
 
 ## 4. 在 Facebook 开发者后台验证
 

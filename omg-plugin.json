@@ -1,0 +1,38 @@
+{
+  "name": "facebook-instant-games",
+  "displayName": {
+    "en": "Facebook Instant Games",
+    "zh-CN": "Facebook Instant Games"
+  },
+  "version": "0.3.0",
+  "description": {
+    "en": "Guide the agent to integrate FBInstant, adapt the game, validate exports, and package ZIP bundles for testing in the Facebook App Dashboard.",
+    "zh-CN": "让 Agent 接入 Facebook Instant Games SDK、适配游戏，并提供校验与打包命令生成可供开发者后台实测的 ZIP。"
+  },
+  "about": {
+    "en": "Ask in your project to reuse the engine build, integrate FBInstant, and connect requested features such as ads, storage, or sharing. Includes built-in check and pack commands to validate export structure and pack a deterministic ZIP without Python, plus targeted App Dashboard test steps. No automatic uploads, review submissions, or releases.",
+    "zh-CN": "在游戏项目中说出需求，Agent 会复用引擎构建流程，接入 FBInstant，按需适配广告、存档或分享，通过内置的校验与打包命令（无需 Python）生成 ZIP，并给出本次改动的后台验证步骤。已有测试包可以直接用于后台验证。插件不会自动上传、送审或发布。"
+  },
+  "homepage": "https://github.com/wan88888/facebook-instant-games",
+  "icon": "assets/icon.svg",
+  "categories": [
+    "engine",
+    "publishing"
+  ],
+  "skills": "skills",
+  "entries": "./entries.mjs",
+  "try": [
+    {
+      "en": "Integrate the Facebook Instant Games SDK into this game, adapt it, build a ZIP and show me how to test it in the App Dashboard.",
+      "zh-CN": "给当前游戏接入 Facebook Instant Games SDK，完成适配并构建 ZIP，告诉我怎么在开发者后台测试。"
+    },
+    {
+      "en": "Rebuild the Facebook ZIP using this project's existing configuration and give me the new path without uploading.",
+      "zh-CN": "按现有 Facebook 配置重新打包，给我新的 ZIP 路径，不上传。"
+    },
+    {
+      "en": "I already uploaded my Facebook game. Walk me through testing startup and saves on that version.",
+      "zh-CN": "我已经把 Facebook 游戏包上传到后台了，带我验证这个版本的启动和存档。"
+    }
+  ]
+}

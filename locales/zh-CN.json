@@ -1,7 +1,0 @@
-{
-  "description": "让 Agent 接入 Facebook SDK、适配游戏并打包 ZIP，供你在开发者后台实测。",
-  "longDescription": "在游戏项目中说出需求，Agent 会复用引擎构建流程，接入 FBInstant，按需适配广告、存档或分享，交付 ZIP 和本次改动的后台验证步骤。已有测试包可以直接用于后台验证。插件不会自动上传、送审或发布。",
-  "try1": "给当前游戏接入 Facebook Instant Games SDK，完成适配并构建 ZIP，告诉我怎么在开发者后台测试。",
-  "try2": "按现有 Facebook 配置重新打包，给我新的 ZIP 路径，不上传。",
-  "try3": "我已经把 Facebook 游戏包上传到后台了，带我验证这个版本的启动和存档。"
-}

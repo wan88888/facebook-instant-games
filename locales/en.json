@@ -1,7 +1,0 @@
-{
-  "description": "Guide the agent to integrate FBInstant, adapt the game and package a ZIP for testing in the Facebook App Dashboard.",
-  "longDescription": "Ask in your project to reuse the engine build, integrate the SDK and connect requested features such as ads, storage or sharing. Get the ZIP and targeted dashboard test steps, or test an existing build directly. No automatic uploads, review submissions or releases.",
-  "try1": "Integrate the Facebook Instant Games SDK into this game, adapt it, build a ZIP and show me how to test it in the App Dashboard.",
-  "try2": "Rebuild the Facebook ZIP using this project's existing configuration and give me the new path without uploading.",
-  "try3": "I already uploaded my Facebook game. Walk me through testing startup and saves on that version."
-}
